@@ -1,0 +1,19 @@
+services:
+  li2li:
+    build: .
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      # ListenBrainz
+      - LB_USERNAME=${LB_USERNAME}
+      - LB_TOKEN=${LB_TOKEN:-}
+      # Lidarr
+      - LIDARR_URL=${LIDARR_URL}
+      - LIDARR_API_KEY=${LIDARR_API_KEY}
+      - LIDARR_QUALITY_PROFILE_ID=${LIDARR_QUALITY_PROFILE_ID:-}   # optional: uses first profile if unset
+      - LIDARR_METADATA_PROFILE_ID=${LIDARR_METADATA_PROFILE_ID:-} # optional: uses first profile if unset
+      - LIDARR_ROOT_FOLDER=${LIDARR_ROOT_FOLDER:-}                 # optional: uses first root folder if unset
+      # Behaviour
+      - REFRESH_INTERVAL=${REFRESH_INTERVAL:-3600}
+      - REC_COUNT=${REC_COUNT:-100}
+    restart: unless-stopped
